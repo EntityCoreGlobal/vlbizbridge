@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import Icon, { IconBadge } from "../components/Icon.jsx";
 import { ArrowLink, CtaBand, usePageMeta, Value } from "../components/common.jsx";
-import { formatPrice, SERVICES } from "../data/services.js";
+import { formatPrice, listPrice, SERVICES } from "../data/services.js";
 
 const HERO_POINTS = [
   "Guidance in simple, jargon-free language",
@@ -71,6 +71,45 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="offer-section" aria-labelledby="offer-title">
+        <div className="container">
+          <div className="offer-head">
+            <span className="offer-tag">
+              <span aria-hidden="true">🎄</span> Christmas Festive Sale · Limited period
+            </span>
+            <h2 id="offer-title">
+              Flat <span>65% OFF</span> on all services
+            </h2>
+            <p>
+              Celebrate the season by starting or growing your business. Udyam (MSME) registration at just ₹999 with{" "}
+              <strong>80% OFF</strong>, no hidden fees.
+            </p>
+          </div>
+          <div className="deal-grid">
+            {[...SERVICES]
+              .filter((s) => s.discount)
+              .sort((a, b) => b.discount - a.discount)
+              .map((s) => (
+                <article className={`deal${s.discount >= 80 ? " deal-hot" : ""}`} key={s.id}>
+                  <span className="deal-off">{s.discount}% OFF</span>
+                  <h3>{s.cardTitle}</h3>
+                  <p className="deal-price">
+                    <del>
+                      <span className="visually-hidden">Was </span>
+                      {formatPrice(listPrice(s))}
+                    </del>
+                    <strong>{formatPrice(s.price)}</strong>
+                  </p>
+                  <p className="deal-note">{s.priceNote}</p>
+                  <Link className="btn btn-gold btn-block" to={`/contact?service=${s.id}`}>
+                    Grab Offer<span className="visually-hidden"> for {s.cardTitle}</span>
+                  </Link>
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section-soft" aria-labelledby="services-title">
         <div className="container">
           <div className="section-head center">
@@ -85,11 +124,24 @@ export default function Home() {
           <div className="grid grid-4">
             {SERVICES.map((s) => (
               <article className="card" key={s.id}>
+                {s.discount && (
+                  <span className="card-ribbon" aria-hidden="true">
+                    {s.discount}% OFF
+                  </span>
+                )}
                 <IconBadge name={s.icon} tone={s.tone} />
                 <h3>{s.cardTitle}</h3>
                 <p>{s.summary}</p>
                 {s.price != null && (
                   <p className="card-price">
+                    {s.discount && (
+                      <>
+                        <del className="price-was">
+                          <span className="visually-hidden">Was </span>
+                          {formatPrice(listPrice(s))}
+                        </del>{" "}
+                      </>
+                    )}
                     <strong>{formatPrice(s.price)}</strong> <span>{s.priceNote}</span>
                   </p>
                 )}

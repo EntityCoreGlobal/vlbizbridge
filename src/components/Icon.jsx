@@ -30,6 +30,7 @@ const PATHS = {
       <path d="M9 12l2 2 4-4" />
     </>
   ),
+  pen: <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />,
   chart: <path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-9" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   check: <path d="M5 12l5 5 9-10" />,

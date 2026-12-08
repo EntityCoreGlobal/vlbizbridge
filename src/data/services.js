@@ -10,6 +10,7 @@ export const SERVICE_GROUPS = [
 export const SERVICES = [
   {
     id: "private-limited",
+    discount: 65,
     price: 10999,
     priceNote: "+ Govt. fees & DSC extra",
     group: "registration",
@@ -37,6 +38,7 @@ export const SERVICES = [
   },
   {
     id: "llp",
+    discount: 65,
     price: 6999,
     priceNote: "+ Govt. fees & DSC extra",
     group: "registration",
@@ -64,6 +66,7 @@ export const SERVICES = [
   },
   {
     id: "opc",
+    discount: 65,
     price: 8999,
     priceNote: "+ Govt. fees & DSC extra",
     group: "registration",
@@ -91,6 +94,7 @@ export const SERVICES = [
   },
   {
     id: "proprietorship",
+    discount: 65,
     price: 1999,
     priceNote: "No additional or hidden charges",
     group: "registration",
@@ -117,7 +121,36 @@ export const SERVICES = [
     note: "Applicable registrations vary by business type and location.",
   },
   {
+    id: "udyam",
+    discount: 80,
+    price: 999,
+    priceNote: "No hidden fees",
+    group: "registration",
+    icon: "rocket",
+    tone: "",
+    title: "Udyam (MSME) Registration",
+    cardTitle: "Udyam Registration",
+    formLabel: "Udyam (MSME) registration",
+    summary: "Register your business as an MSME to access government schemes and benefits.",
+    description:
+      "Udyam registration is the government's official registration for micro, small and medium enterprises (MSMEs). A Udyam certificate can help businesses access priority lending, government schemes, subsidies and protection against delayed payments.",
+    suits: [
+      "Proprietors, partnership firms, LLPs and companies in manufacturing or services",
+      "Small businesses looking to access MSME schemes and easier credit",
+      "Businesses supplying to government departments or larger buyers",
+    ],
+    help: [
+      "Checking eligibility and the MSME category that may apply",
+      "A checklist of the details and documents needed",
+      "Filing the Udyam registration application",
+      "Guidance on updating your registration later",
+    ],
+    cta: "Enquire Now",
+    note: "Classification depends on investment and turnover as per government criteria.",
+  },
+  {
     id: "partnership",
+    discount: 65,
     price: 4999,
     priceNote: "+ Govt. fees extra",
     group: "registration",
@@ -145,6 +178,7 @@ export const SERVICES = [
   },
   {
     id: "gst",
+    discount: 65,
     price: 999,
     priceNote: "GST registration · + Govt. fees extra",
     group: "tax",
@@ -169,6 +203,31 @@ export const SERVICES = [
     ],
     cta: "Get Assistance",
     note: "GST requirements depend on your turnover, activities and location.",
+  },
+  {
+    id: "dsc",
+    group: "tax",
+    icon: "pen",
+    tone: "gold",
+    title: "DSC (Digital Signature Certificate) Registration",
+    cardTitle: "Digital Signature (DSC)",
+    formLabel: "DSC (Digital Signature Certificate)",
+    summary: "Get a Digital Signature Certificate to sign and file documents online.",
+    description:
+      "A Digital Signature Certificate (DSC) is the electronic equivalent of a physical signature. It is needed to sign and file documents online with authorities such as the MCA, GST and Income Tax portals, and for e-tenders.",
+    suits: [
+      "Directors and partners of companies and LLPs",
+      "Businesses filing GST or income tax returns online",
+      "Individuals and firms taking part in e-tenders",
+    ],
+    help: [
+      "Guidance on the DSC class and validity you may need",
+      "A checklist of identity documents required",
+      "Assistance with the application and verification",
+      "Help setting up the DSC for online filings",
+    ],
+    cta: "Enquire Now",
+    note: "Issuance is subject to verification by the certifying authority.",
   },
   {
     id: "itr",
@@ -197,6 +256,9 @@ export const SERVICES = [
   },
   {
     id: "trademark",
+    discount: 65,
+    price: 4999,
+    priceNote: "+ Govt. fees extra",
     group: "brand",
     icon: "shieldCheck",
     tone: "navy",
@@ -249,6 +311,9 @@ export const SERVICES = [
 
 export const formatPrice = (n) => `₹${n.toLocaleString("en-IN")}`;
 
+/* Festive offer: `price` is what the customer pays; the list price is derived from the discount. */
+export const listPrice = (s) => (s.discount ? Math.round((s.price * 100) / (100 - s.discount)) : null);
+
 export const SERVICE_OPTIONS = [
   ...SERVICES.map((s) => ({ value: s.id, label: s.formLabel })),
   { value: "not-sure", label: "Not sure — need guidance" },
@@ -260,7 +325,9 @@ export const SHORT_NAMES = {
   opc: "OPC",
   proprietorship: "Sole Proprietorship",
   partnership: "Partnership Firm",
+  udyam: "Udyam",
   gst: "GST",
+  dsc: "DSC",
   itr: "ITR Filing",
   trademark: "Trademark",
   accounting: "Accounting",

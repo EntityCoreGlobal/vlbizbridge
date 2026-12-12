@@ -49,7 +49,8 @@ function EnquiryForm() {
   useEffect(() => {
     const preset = params.get("service");
     if (preset && SERVICE_OPTIONS.some((o) => o.value === preset)) {
-      setValues((v) => ({ ...v, service: preset }));
+      const msg = params.get("msg") || "";
+      setValues((v) => ({ ...v, service: preset, message: v.message || (msg ? `I am interested in: ${msg.slice(0, 200)}` : "") }));
     }
   }, [params]);
 

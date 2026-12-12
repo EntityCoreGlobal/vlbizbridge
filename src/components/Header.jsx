@@ -6,6 +6,7 @@ import Icon from "./Icon.jsx";
 export const NAV_ITEMS = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/dsc-calculator", label: "DSC Calculator" },
   { to: "/about", label: "About Us" },
   { to: "/how-it-works", label: "How It Works" },
   { to: "/faqs", label: "FAQs" },

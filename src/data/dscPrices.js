@@ -9,32 +9,32 @@ export const DSC_PRODUCTS = [
     id: "class3",
     name: "Class 3 General",
     prices: {
-      Individual: { 1: [2169, 1699], 2: [2669, 2199], 3: [2869, 2399] },
-      Organization: { 1: [2369, 1899], 2: [2869, 2399], 3: [3069, 2599] },
+      Individual: { 1: [2169, 1699] },
+      Organization: { 1: [2369, 1899] },
     },
   },
   {
     id: "class3-combo",
     name: "Class 3 General Combo (Signing + Encryption)",
     prices: {
-      Individual: { 1: [4169, 3699], 2: [4369, 3899], 3: [4669, 4199] },
-      Organization: { 1: [4169, 3699], 2: [4369, 3899], 3: [4669, 4199] },
+      Individual: { 1: [4169, 3699] },
+      Organization: { 1: [4169, 3699] },
     },
   },
   {
     id: "foreign-class3",
     name: "Foreign - Class 3 General",
     prices: {
-      Individual: { 1: [5769, 5299], 2: [6269, 5799], 3: [7469, 6999] },
-      Organization: { 1: [6769, 6299], 2: [7269, 6799], 3: [7769, 7299] },
+      Individual: { 1: [5769, 5299] },
+      Organization: { 1: [6769, 6299] },
     },
   },
   {
     id: "foreign-class3-combo",
     name: "Foreign - Class 3 General Combo (Signing + Encryption)",
     prices: {
-      Individual: { 1: [8469, 7999], 2: [9269, 8799], 3: [10169, 9699] },
-      Organization: { 1: [8369, 7899], 2: [9269, 8799], 3: [10071, 9601] },
+      Individual: { 1: [8469, 7999] },
+      Organization: { 1: [8369, 7899] },
     },
   },
   {
